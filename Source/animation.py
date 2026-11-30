@@ -27,6 +27,8 @@ HAT_OFFSETS = {
     "afro": (-4, 20),
     "rainbow_afro": (-4, 20),
     "diving_goggles": (13, 38),
+    "blue_cap_1": (10, 11),
+    "blue_cap_2": (-6, 11),
 }
 
 hat_manager = None
