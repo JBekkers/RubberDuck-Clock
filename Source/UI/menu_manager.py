@@ -17,10 +17,12 @@ from Source.UI.menu_button import (
     create_menu_button,
     set_reward_claim_callback,
     set_reward_available,
+    play_reward_pop,
 )
 
 hat_manager = None
 reward_timer_running = False
+reward_claiming = False
 
 settings = None
 config = None
@@ -29,6 +31,10 @@ stats = None
 
 def check_hat_reward():
     if hat_manager is None:
+        return
+
+    if reward_claiming:
+        root.after(1000, check_hat_reward)
         return
 
     available = hat_manager.is_drop_available()
@@ -42,29 +48,40 @@ def check_hat_reward():
 
 
 def claim_hat_reward():
+    global reward_claiming
 
-    if hat_manager is None:
+    if hat_manager is None or reward_claiming:
         return
+
+    reward_claiming = True
 
     hat = hat_manager.claim_drop()
 
     if hat is None:
+        reward_claiming = False
         return
 
-    set_reward_available(False)
+    def finish_reward():
+        global reward_claiming
 
-    from Source.animation import play_animation
+        set_reward_available(False)
 
-    speech_bubble.show(
-        "You got a new hat!",
-        subtitle=hat["name"],
-        image=hat["path"],
-        rarity=hat["rarity"],
-        duration=5000,
-        priority=10,
-    )
+        from Source.animation import play_animation
 
-    play_animation("Happy_Quack")
+        speech_bubble.show(
+            "You got a new hat!",
+            subtitle=hat["name"],
+            image=hat["path"],
+            rarity=hat["rarity"],
+            duration=5000,
+            priority=10,
+        )
+
+        play_animation("Happy_Quack")
+
+        reward_claiming = False
+
+    play_reward_pop(finish_reward)
 
 def setup_menu(
     app_settings,

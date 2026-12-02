@@ -4,12 +4,28 @@ import random
 import time
 import logging
 
-from Source.Config.paths import CONFIG_DIR, HATS_DIR
+from Source.Config.paths import CONFIG_DIR, HATS_DIR, DATA_DIR
 from Source.Config.stats import (
     record_hat_collected,
     record_hats_exchanged,
 )
 
+HAT_METADATA_FILE = os.path.join(
+    DATA_DIR,
+    "hat_metadata.json"
+)
+
+
+def load_hat_metadata():
+    if not os.path.exists(HAT_METADATA_FILE):
+        return {}
+
+    with open(
+        HAT_METADATA_FILE,
+        "r",
+        encoding="utf-8"
+    ) as file:
+        return json.load(file)
 
 logger = logging.getLogger(__name__)
 
@@ -54,6 +70,7 @@ RARITY_ORDER = [
 INVENTORY_VERSION = 1
 
 def load_hat_catalog():
+    metadata = load_hat_metadata()
     catalog = {}
 
     for rarity, settings in RARITIES.items():
@@ -80,11 +97,19 @@ def load_hat_catalog():
                     f"Duplicate hat ID: {hat_id}"
                 )
 
+            hat_settings = metadata.get(hat_id, {})
+
             catalog[hat_id] = {
                 "id": hat_id,
-                "name": hat_id.replace("_", " ").title(),
+                "name": hat_settings.get(
+                    "name",
+                    hat_id.replace("_", " ").title()
+                ),
                 "rarity": rarity,
                 "path": os.path.join(folder, filename),
+                "offset": tuple(
+                    hat_settings.get("offset", (0, 0))
+                ),
             }
 
     if not catalog:

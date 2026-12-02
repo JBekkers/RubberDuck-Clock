@@ -1,0 +1,22 @@
+{
+    "tophat": {
+        "offset": [0, 7]
+    },
+    "afro": {
+        "offset": [-4, 20]
+    },
+    "rainbow_afro": {
+        "offset": [-4, 20]
+    },
+    "diving_goggles": {
+        "offset": [13, 38]
+    },
+    "blue_cap_style1": {
+        "name": "Blue Cap",
+        "offset": [10, 11]
+    },
+    "blue_cap_style2": {
+        "name": "Backwards Blue Cap",
+        "offset": [-6, 11]
+    }
+}

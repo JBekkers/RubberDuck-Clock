@@ -2,7 +2,7 @@ from PIL import Image, ImageTk
 import os
 
 from Source.UI.window_manager import canvas
-from Source.Config.paths import UI_DIR
+from Source.Config.paths import UI_DIR, PARTICLES_DIR
 from Source.Config import style
 
 menu_image = None
@@ -10,6 +10,8 @@ menu_hover = None
 menu_button = None
 
 reward_icon_image = None
+reward_pop_image = None
+
 reward_indicator = None
 reward_claim_callback = None
 reward_available = False
@@ -29,7 +31,26 @@ def set_reward_available(available):
 
     canvas.itemconfig(
         reward_indicator,
+        image=reward_icon_image,
         state="normal" if available else "hidden"
+    )
+
+def play_reward_pop(on_complete):
+    canvas.itemconfig(
+        reward_indicator,
+        image=reward_pop_image,
+        state="normal"
+    )
+
+    canvas.after(
+        150,
+        lambda: (
+            canvas.itemconfig(
+                reward_indicator,
+                state="hidden"
+            ),
+            on_complete()
+        )
     )
 
 def create_menu_button(open_menu):
@@ -38,6 +59,7 @@ def create_menu_button(open_menu):
     global menu_image
     global menu_hover
     global reward_icon_image
+    global reward_pop_image
     global reward_indicator
 
     # Load menu images
@@ -92,6 +114,22 @@ def create_menu_button(open_menu):
     hatdrop_pil.thumbnail((26, 26),Image.Resampling.NEAREST)
 
     reward_icon_image = ImageTk.PhotoImage(hatdrop_pil)
+
+    pop_path = os.path.join(
+        PARTICLES_DIR,
+        "Bubbles",
+        "bubble_pop.png"
+    )
+
+    with Image.open(pop_path) as image:
+        pop_image = image.convert("RGBA")
+
+    pop_image = pop_image.resize(
+        hatdrop_pil.size,
+        Image.Resampling.NEAREST
+    )
+
+    reward_pop_image = ImageTk.PhotoImage(pop_image)
 
     # Create clickable hat drop icon
     reward_indicator = canvas.create_image(

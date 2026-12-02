@@ -20,16 +20,6 @@ from functools import lru_cache
 
 SPRITE_SIZE = (150, 150)
 HAT_DEFAULT_OFFSET = (12,10)
-##was 13,10
-
-HAT_OFFSETS = {
-    "tophat": (0, 7),
-    "afro": (-4, 20),
-    "rainbow_afro": (-4, 20),
-    "diving_goggles": (13, 38),
-    "blue_cap_1": (10, 11),
-    "blue_cap_2": (-6, 11),
-}
 
 hat_manager = None
 hat_images = {}
@@ -46,7 +36,7 @@ hat_canvas_id = canvas.create_image(
     state="hidden"
 )
 
-ANIMATION_FILE = os.path.join(DATA_DIR, "animations.json")
+ANIMATION_FILE = os.path.join(DATA_DIR, "animations_metadata.json")
 
 ## 1 in 6667 chance (about every 11h)
 RAREANIM_CHANCE = 0.00015
@@ -310,8 +300,8 @@ def update_hat(x, y, scale):
 
     default_x, default_y = HAT_DEFAULT_OFFSET
 
-    extra_x, extra_y = HAT_OFFSETS.get(
-        hat_id,
+    extra_x, extra_y = hat_manager.catalog[hat_id].get(
+        "offset",
         (0, 0)
     )
 

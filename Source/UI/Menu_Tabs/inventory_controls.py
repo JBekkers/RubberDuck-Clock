@@ -532,8 +532,6 @@ def create_inventory_controls(
     def cleanup_rarity_popup(event):
         if event.widget != parent:
             return
-
-        # Remove only this popup's global click handler.
         try:
             if close_binding_id:
                 parent._unbind(
@@ -542,8 +540,6 @@ def create_inventory_controls(
                 )
         except tk.TclError:
             pass
-
-        # Destroy the popup when its tab is destroyed.
         try:
             if rarity_popup.winfo_exists():
                 rarity_popup.destroy()
@@ -559,19 +555,15 @@ def create_inventory_controls(
     update_rarity_dropdown()
     update_filter_icon()
 
-    # Reset button
     def reset_filters():
 
         sort_var.set("Rarity")
 
-        # Select every rarity
         for variable in rarity_vars.values():
             variable.set(True)
 
-        # Refresh the dropdown and checkmarks
         update_rarity_dropdown()
 
-        # Save and refresh inventory
         apply_change()
 
     reset_button = tk.Button(
@@ -656,7 +648,6 @@ def get_filtered_inventory(hat_manager, sort_mode, rarity_filter):
 
         selected_rarities = set(rarity_filter or [])
 
-    # Empty selection means show everything
     if not selected_rarities:
         owned = []
 
