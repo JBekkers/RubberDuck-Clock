@@ -11,10 +11,6 @@
     "diving_goggles": {
         "offset": [13, 38]
     },
-    "blue_cap_style1": {
-        "name": "Blue Cap",
-        "offset": [10, 11]
-    },
     "duck_blu": {
         "name": "Tiny Duck (Blue)"
     },
@@ -30,8 +26,14 @@
     "duck_ylw": {
         "name": "Tiny Duck (Yellow)"
     },
-    "blue_cap_style2": {
-        "name": "Backwards Blue Cap",
+    "blue_cap": {
+        "name": "Blue Cap",
+        "offset": [10, 11]
+    },
+    "baseball_cap": {
         "offset": [-6, 11]
+    },
+    "propeller_hat": {
+        "offset": [10, 11]
     }
 }
