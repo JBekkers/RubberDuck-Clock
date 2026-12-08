@@ -15,6 +15,21 @@
         "name": "Blue Cap",
         "offset": [10, 11]
     },
+    "duck_blu": {
+        "name": "Tiny Duck (Blue)"
+    },
+    "duck_grn": {
+        "name": "Tiny Duck (Green)"
+    },
+    "duck_prp": {
+        "name": "Tiny Duck (Purple)"
+    },
+    "duck_red": {
+        "name": "Tiny Duck (Red)"
+    },
+    "duck_ylw": {
+        "name": "Tiny Duck (Yellow)"
+    },
     "blue_cap_style2": {
         "name": "Backwards Blue Cap",
         "offset": [-6, 11]
