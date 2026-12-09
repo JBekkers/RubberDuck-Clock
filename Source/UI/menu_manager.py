@@ -12,6 +12,7 @@ from Source.clock import timezone_changed
 
 from Source.UI.app import reset_position, shutdown, restart_application
 from Source.UI.Menu_Tabs.tab_loader import open_settings
+from Source.save_manager import export_save, import_save
 
 from Source.UI.menu_button import (
     create_menu_button,
@@ -182,7 +183,13 @@ def toggle_menu(event=None):
         "always_on_top": set_always_on_top,
         "sound_volume": 100,
 
-        "timezone_changed": timezone_changed
+        "timezone_changed": timezone_changed,
+
+        "export_save": lambda:
+            export_save(stats, hat_manager, root),
+
+        "import_save": lambda:
+            import_save(stats, hat_manager, root)
     }
 
     open_settings(

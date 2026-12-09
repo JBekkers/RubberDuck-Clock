@@ -617,7 +617,18 @@ def build_settings_tab(parent, settings, config, actions):
 
     section_title(
         settings_frame,
-        "Application"
+        "Save Data"
+    )
+
+    tk.Label(
+        settings_frame,
+        text="Export your progress or import a previous save.",
+        font=style.TEXT_FONT,
+        bg=style.BACKGROUND,
+        fg=style.TEXT_COLOR,
+        wraplength=style.MENU_WIDTH - 60
+    ).pack(
+        pady=(0, 8)
     )
 
     def add_action_button(parent, text, command):
@@ -638,6 +649,23 @@ def build_settings_tab(parent, settings, config, actions):
         )
 
         add_button_hover(button)
+
+    add_action_button(
+        settings_frame,
+        "Export Save File",
+        actions["export_save"]
+    )
+
+    add_action_button(
+        settings_frame,
+        "Import Save File",
+        actions["import_save"]
+    )
+
+    section_title(
+        settings_frame,
+        "Application"
+    )
 
     add_action_button(
         settings_frame,
